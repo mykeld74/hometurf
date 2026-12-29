@@ -1,0 +1,1 @@
+ALTER TABLE "crew" ADD COLUMN "members_can_assign" boolean DEFAULT false NOT NULL;

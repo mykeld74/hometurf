@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+	<defs>
+		<radialGradient id="glow" cx="0.76" cy="0.5" r="0.75">
+			<stop offset="0" stop-color="#ff9f1c"/>
+			<stop offset="0.45" stop-color="#c9184a"/>
+			<stop offset="1" stop-color="#2b0a3d"/>
+		</radialGradient>
+	</defs>
+	<rect width="600" height="400" fill="url(#glow)"/>
+	<path d="M0 400V330q30-5 40-45 15 30 30 30 5-50 40-75-5 45 30 70 20-10 20-35 30 30 35 55 25-30 20-60 45 30 45 85 25-10 30-40 25 30 40 20 0-55 45-85-10 45 25 75 20-15 20-45 35 30 30 65 25-10 25-40 30 20 30 55 25-15 20-50 30 25 25 90 25-10 40-40v110z" fill="#ff6b00"/>
+	<path d="M0 400v-35q40 0 55-30 10 30 45 20 20-5 25-30 20 40 60 30 25-5 30-25 20 35 70 25 35-10 40-45 15 45 55 45 35 0 45-35 15 35 55 30 30-5 35-40 20 40 85 20v70z" fill="#ffd43b"/>
+	<g stroke="#1b0826" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+		<g transform="rotate(38 455 195)">
+			<rect x="447" y="70" width="16" height="190" rx="8" fill="#c98a4b"/>
+			<path d="M428 250h54l22 75q-49 18-98 0z" fill="#ffd43b"/>
+			<path d="M430 268h50M435 290l-8 36M455 290v42M475 290l8 36" fill="none" stroke-width="5"/>
+		</g>
+		<g transform="rotate(-38 455 195)">
+			<rect x="447" y="70" width="16" height="190" rx="8" fill="#c98a4b"/>
+			<path d="M432 250h46c22 22 28 55 20 80q-10-12-16 2-9-16-18 0-9-16-18 0-9-16-16-4-10-40 2-78z" fill="#4ff2e8"/>
+			<rect x="430" y="240" width="50" height="20" rx="5" fill="#8d97a8"/>
+		</g>
+	</g>
+	<path d="M468 62l-34 62h24l-16 52 56-72h-28l22-42z" fill="#fff" stroke="#1b0826" stroke-width="7" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,1 @@
+ALTER TABLE "crew" ADD COLUMN "show_boss" boolean DEFAULT true NOT NULL;

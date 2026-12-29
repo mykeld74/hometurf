@@ -1,0 +1,141 @@
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800-italic.css';
+
+:root {
+	--pink: #ff4fa3;
+	--cyan: #4ff2e8;
+	--gold: #ffd25e;
+	--green: #8dff8a;
+	--ink: #140b26;
+	--panel: rgb(20 11 38 / 0.72);
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background: var(--ink);
+	color: #fff;
+	font:
+		500 1.15rem/1.3 'Barlow Condensed',
+		'Arial Narrow',
+		sans-serif;
+	letter-spacing: 0.02em;
+}
+
+h1,
+h2,
+.display {
+	font-weight: 800;
+	font-style: italic;
+	text-transform: uppercase;
+	line-height: 0.95;
+	margin: 0;
+}
+
+h1 {
+	font-size: clamp(2.6rem, 9vw, 4.5rem);
+	color: var(--pink);
+	text-shadow:
+		3px 3px 0 var(--ink),
+		0 0 28px rgb(255 79 163 / 0.6);
+}
+
+h2 {
+	font-size: 1.6rem;
+	color: var(--cyan);
+}
+
+.panel {
+	background: var(--panel);
+	border-left: 4px solid var(--pink);
+	padding: 1rem 1.25rem;
+	backdrop-filter: blur(8px);
+}
+
+.page {
+	max-width: 40rem;
+	margin: 0 auto;
+	padding: 1.25rem;
+	display: grid;
+	gap: 1.25rem;
+}
+
+form {
+	display: grid;
+	gap: 0.75rem;
+}
+
+label {
+	display: grid;
+	gap: 0.25rem;
+	text-transform: uppercase;
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+
+input,
+textarea,
+select {
+	width: 100%;
+	font: inherit;
+	color: inherit;
+	background: rgb(0 0 0 / 0.45);
+	border: 1px solid rgb(255 255 255 / 0.25);
+	padding: 0.6rem 0.75rem;
+}
+
+button,
+.button {
+	font:
+		800 italic 1.25rem 'Barlow Condensed',
+		sans-serif;
+	text-transform: uppercase;
+	text-decoration: none;
+	text-align: center;
+	color: var(--ink);
+	background: var(--gold);
+	border: 0;
+	padding: 0.55rem 1.1rem;
+	cursor: pointer;
+}
+
+button.quiet,
+.button.quiet {
+	background: transparent;
+	color: #fff;
+	border: 1px solid rgb(255 255 255 / 0.4);
+	font-size: 1rem;
+}
+
+:focus-visible {
+	outline: 3px solid var(--cyan);
+	outline-offset: 2px;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.row form {
+	display: contents;
+}
+
+.error {
+	color: #ff9d9d;
+	margin: 0;
+}
+
+.row.item {
+	padding: 0.5rem 0;
+	border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}

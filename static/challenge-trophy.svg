@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+	<defs>
+		<pattern id="check" width="56" height="56" patternUnits="userSpaceOnUse">
+			<rect width="56" height="56" fill="#fff"/>
+			<path d="M0 0h28v28H0zM28 28h28v28H28z" fill="#1b1030"/>
+		</pattern>
+	</defs>
+	<rect width="600" height="400" fill="#c2255c"/>
+	<g fill="#f08c00">
+		<path d="M465 200L260-40h120zM465 200L500-60l110 40zM465 200L660 80v120zM465 200L640 420H520zM465 200L400 460l-110-30zM465 200L150 330v-110zM465 200L150 90l40-90z"/>
+	</g>
+	<path d="M0 0h168L0 168zM600 400H432l168-168z" fill="url(#check)"/>
+	<g fill="#ffd43b" stroke="#a66300" stroke-width="5" stroke-linejoin="round">
+		<path d="M420 128c-55-6-52 70 16 78M510 128c55-6 52 70-16 78" fill="none" stroke="#ffd43b" stroke-width="15"/>
+		<path d="M412 108h106c0 80-18 125-53 130-35-5-53-50-53-130z"/>
+		<path d="M452 236h26v38h-26z"/>
+		<path d="M425 274h80v30h-80z"/>
+	</g>
+	<path d="M465 132l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#fff"/>
+</svg>
