@@ -9,6 +9,8 @@ export const crew = pgTable('crew', {
 	id: serial('id').primaryKey(),
 	code: text('code').notNull().unique(),
 	name: text('name').notNull().default('My household'),
+	/** Who set the household up, and so may rename it. */
+	createdById: text('created_by_id').references(() => user.id, { onDelete: 'set null' }),
 	/** Whether bosses appear on the scores screen, for everyone. */
 	showBoss: boolean('show_boss').notNull().default(true),
 	/** Whether ordinary members may send requests to others. */

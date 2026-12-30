@@ -22,6 +22,31 @@
 	<Nav canAssign={data.canAssign} />
 	<h1>{data.household}</h1>
 
+	{#if data.canRename}
+		<section class="panel">
+			<h2>Household name</h2>
+			<form
+				method="post"
+				action="?/rename"
+				{@attach enhance(
+					() =>
+						({ update }) =>
+							update({ reset: false })
+				)}
+			>
+				<input
+					name="name"
+					aria-label="Household name"
+					maxlength="40"
+					required
+					value={data.household}
+				/>
+				{#if form?.renameError}<p class="error" role="alert">{form.renameError}</p>{/if}
+				<button>Save name</button>
+			</form>
+		</section>
+	{/if}
+
 	<section class="panel">
 		<h2>Your avatar</h2>
 		<p>Shown on the requests you send.</p>

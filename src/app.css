@@ -61,7 +61,8 @@ h2 {
 .page {
 	max-width: 40rem;
 	margin: 0 auto;
-	padding: 1.25rem;
+	padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+		max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
 	display: grid;
 	gap: 1.25rem;
 }

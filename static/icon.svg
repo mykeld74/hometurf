@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#140b26"/><path d="M32 8 54 32 32 56 10 32Z" fill="#ff4fa3"/><path d="m21 32 8 8 15-16" fill="none" stroke="#ffd25e" stroke-width="7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<defs>
+		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#1b0d3a" />
+			<stop offset="0.48" stop-color="#7a2a75" />
+			<stop offset="0.74" stop-color="#ff5f8f" />
+			<stop offset="1" stop-color="#ffb067" />
+		</linearGradient>
+	</defs>
+	<rect width="512" height="512" fill="url(#sky)" />
+	<circle cx="348" cy="292" r="108" fill="#ffd98a" />
+	<path
+		fill="#2a1248"
+		d="M0 512V348h42v-38h34v58h40V292h52v78h28v-36h58v54h46V268h22v-22h16v22h22v118h58v-62h46v42h40V292h58v70h40v-42h52v62h42V318h36v42h28V512Z"
+	/>
+	<path fill="#140b26" d="M0 512V448l78-14 92 18 118-22 112 24 96-16 116 12V512Z" />
+	<g stroke="#140b26" stroke-width="12" fill="none" stroke-linecap="round">
+		<path d="M62 512Q78 392 58 268" />
+		<path d="M58 268q-42-24-70 8M58 268q-14-48-62-42M58 268q24-48 70-32M58 268q46-10 64 32" />
+	</g>
+	<g
+		fill="#ff4fa3"
+		font-family="Barlow Condensed, Arial Narrow, sans-serif"
+		font-size="74"
+		font-style="italic"
+		font-weight="800"
+		letter-spacing="1"
+	>
+		<text x="42" y="92">HOME</text>
+		<text x="42" y="158">TURF:</text>
+	</g>
+	<text
+		x="44"
+		y="196"
+		fill="#4ff2e8"
+		font-family="Barlow Condensed, Arial Narrow, sans-serif"
+		font-size="36"
+		font-style="italic"
+		font-weight="800"
+		letter-spacing="1"
+	>
+		CHORE WARS
+	</text>
+</svg>

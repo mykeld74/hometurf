@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import Backdrop from '#lib/components/Backdrop.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -9,7 +8,6 @@
 
 <svelte:head>
 	<title>Home Turf: Chore Wars</title>
-	<link rel="icon" href={favicon} />
 </svelte:head>
 
 <Backdrop />

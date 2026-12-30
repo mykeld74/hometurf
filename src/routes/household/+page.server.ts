@@ -1,8 +1,10 @@
 import { fail } from '@sveltejs/kit';
 import { isAvatar } from '#lib/game.ts';
 import {
+	canRename,
 	listMembers,
 	removeMember,
+	renameHousehold,
 	setAvatar,
 	setMembersCanAssign,
 	setRole
@@ -19,6 +21,7 @@ export const load: PageServerLoad = async ({ locals, depends, url }) => {
 		canAssign,
 		membersCanAssign,
 		isBoss: role === 'boss',
+		canRename: await canRename(db, user.id),
 		userId: user.id,
 		household,
 		code,
@@ -43,6 +46,13 @@ export const actions: Actions = {
 			return fail(400, { message: 'That picture could not be used.' });
 		}
 		await setAvatar(db, user.id, value);
+	},
+	rename: async ({ locals, request }) => {
+		const { user } = await requireMember(locals);
+		const name = field(await request.formData(), 'name', 40);
+		if (!(await renameHousehold(db, user.id, name))) {
+			return fail(400, { renameError: 'The household name could not be changed.' });
+		}
 	},
 	role: async ({ locals, request }) => {
 		const { crewId } = await requireMember(locals, 'boss');

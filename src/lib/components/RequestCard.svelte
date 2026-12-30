@@ -55,6 +55,9 @@
 	.challenge {
 		--art: url('/challenge-trophy.svg');
 	}
+	.head :global(.avatar) {
+		border-radius: 50%;
+	}
 	.head {
 		display: flex;
 		align-items: center;

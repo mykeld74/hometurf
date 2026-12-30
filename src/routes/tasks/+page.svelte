@@ -274,7 +274,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1.5rem;
-		padding: clamp(1rem, 4vw, 3rem);
+		padding: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-top))
+			max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right))
+			max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-bottom))
+			max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left));
 	}
 	header {
 		display: flex;
@@ -321,6 +324,9 @@
 		font-size: 1.5rem;
 		font-style: normal;
 		padding: 0.6rem 0.9rem;
+	}
+	.item :global(.avatar) {
+		border-radius: 50%;
 	}
 	.name {
 		flex: 1;

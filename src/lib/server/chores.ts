@@ -21,6 +21,7 @@ export async function getMembership(db: Db, userId: string) {
 			role: member.role,
 			code: crew.code,
 			household: crew.name,
+			creatorId: crew.createdById,
 			showBoss: crew.showBoss,
 			membersCanAssign: crew.membersCanAssign
 		})
@@ -31,8 +32,33 @@ export async function getMembership(db: Db, userId: string) {
 }
 
 export async function createHousehold(db: Db, userId: string, name: string) {
-	const [created] = await db.insert(crew).values({ code: newCode(), name }).returning();
+	const [created] = await db
+		.insert(crew)
+		.values({ code: newCode(), name, createdById: userId })
+		.returning();
 	await db.insert(member).values({ userId, crewId: created.id, role: 'boss' });
+}
+
+/**
+ * Only whoever set the household up may rename it. If they have since left, any boss may.
+ */
+export async function canRename(db: Db, userId: string) {
+	const membership = await getMembership(db, userId);
+	if (!membership) return false;
+	const { creatorId, crewId, role } = membership;
+	if (creatorId === userId) return true;
+	if (role !== 'boss') return false;
+	if (!creatorId) return true;
+	const [creator] = await db.select().from(member).where(isMember(crewId, creatorId));
+	return !creator;
+}
+
+/** Returns false if this person may not rename it, or the name is empty. */
+export async function renameHousehold(db: Db, userId: string, name: string) {
+	const membership = await getMembership(db, userId);
+	if (!name.trim() || !membership || !(await canRename(db, userId))) return false;
+	await db.update(crew).set({ name: name.trim() }).where(eq(crew.id, membership.crewId));
+	return true;
 }
 
 /** Returns false if the code is wrong or the person already belongs to a household. */

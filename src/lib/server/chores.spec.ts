@@ -2,6 +2,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { eq } from 'drizzle-orm';
 import * as c from './chores';
 import type { Db } from './db';
 import * as schema from './db/schema';
@@ -46,6 +47,15 @@ beforeAll(async () => {
 });
 
 describe('households', () => {
+	it('lets only the person who set it up rename it', async () => {
+		await c.createHousehold(db, 'stranger', 'Cabin');
+		expect(await c.renameHousehold(db, 'stranger', '  Lake house ')).toBe(true);
+		expect((await c.getMembership(db, 'stranger')).household).toBe('Lake house');
+		expect(await c.renameHousehold(db, 'stranger', '   ')).toBe(false);
+		expect(await c.renameHousehold(db, 'kid', 'Mine now')).toBe(false);
+		await db.delete(schema.member).where(eq(schema.member.userId, 'stranger'));
+	});
+
 	it('takes several members, each in one household', async () => {
 		const { code } = await c.getMembership(db, 'boss');
 		expect(await c.joinHousehold(db, 'kid', 'WRONGCOD')).toBe(false);
